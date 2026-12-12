@@ -56,7 +56,7 @@ RUN set -eux; \
 # Install uv — fast Python package/project manager
 # https://docs.astral.sh/uv/
 # renovate datasource=docker depName=ghcr.io/astral-sh/uv
-COPY --from=ghcr.io/astral-sh/uv:0.13.9@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.14@sha256:c27ad011934a5ce853963fef628d402706dac38f6621bf9ccdae416e8fb225e8 /uv /usr/local/bin/uv
 ENV UV_LINK_MODE=copy
 
 USER node
