@@ -2,7 +2,7 @@
 # Adds system tools needed by skills and agents.
 #
 # renovate datasource=docker depName=ghcr.io/openclaw/openclaw
-FROM ghcr.io/openclaw/openclaw:2026.12.12-slim@sha256:930d9102ba653d3d5a918d383a12caa6ab9cab09558ab5514508aa8e3e0e7bba
+FROM ghcr.io/openclaw/openclaw:2026.12.14-slim@sha256:65fa6a27c80047b3b6ed8b478cc5a90c6cee9d6cd39e692e4529ec7e82f22277
 
 USER root
 
