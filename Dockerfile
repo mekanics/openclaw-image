@@ -48,8 +48,15 @@ RUN set -eux; \
     # Execute alone is not enough: doctor opens /home/node itself for read
     # (open() gives EACCES at 0711), so use 0755 like the pre-2026.11.5
     # images. Contents keep their own modes.
+    # Root owns the directory: doctor refuses to stage its pre-repair
+    # recovery copy under an ancestor owned by a uid that is neither the
+    # process (1024 in the homelab) nor root ("SQLite staging ancestor must
+    # not allow another user to replace its child: /home/node"). A process
+    # running as node (uid 1000) can therefore no longer create new entries
+    # directly in /home/node; existing subdirectories keep their owner.
+    chown root:root /home/node; \
     chmod 755 /home/node; \
-    test "$(stat -c %a /home/node)" = 755; \
+    test "$(stat -c '%u:%g %a' /home/node)" = '0:0 755'; \
     \
     rm -rf /var/lib/apt/lists/*
 
